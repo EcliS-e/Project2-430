@@ -17,6 +17,8 @@ const router = (app) => {
 
   app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Welcome.welcomePage);
   app.get('/welcome', mid.requiresSecure, mid.requiresLogout, controllers.Welcome.welcomePage);
+
+  app.get('/Account', mid.requiresSecure, mid.requiresLogout, controllers.Account.accountPage);
 };
 
 module.exports = router;

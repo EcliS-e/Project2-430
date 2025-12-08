@@ -32,23 +32,25 @@ const MemoForm = (props) => {
             <label htmlFor="title">Title</label>
             <input id="memoTitle" type="text" name="name" placeholder="Memo Title"/>
             <label htmlFor="body">Insert info:</label>
-             <input id="memoBody" type="text" name="body" placeholder="body text"/>
-             <input className="makeMemoubmit" type="submit" value="makeMemo"/>
+             <input id="memoBody" type="text" name="body" placeholder="bodytext"/>
+             <input className="makeMemosubmit" type="submit" value="makeMemo"/>
         </form>
     
   
     )
 }
 
-  const MemoList = (props) =>{
+  const MemoList = (props) => {
 
 const [ memos, setMemos] = useState(props.memos);
 
 useEffect(() => {
     const loadMemosFromServer = async() => {
+        console.log("getting");
         const response = await fetch('/getMemos');
+             console.log("getting2");
         const data= await response.json();
-        setMomos(data.memos);
+        setMemos(data.memos);
     };
     loadMemosFromServer();
 }, [props.reloadDomos]);
@@ -82,7 +84,7 @@ return(
 
 };
 
-const App = () => {
+const Memos = () => {
     const [reloadMemos, setReloadMemos] = useState(false);
 
     return(
@@ -90,17 +92,26 @@ const App = () => {
 <div id="makeMemo">
     <MemoForm triggerReload={() => setReloadMemos(!reloadMemos)}/>
         </div>
-    <div id="domos">
+    <div id="memos">
         <MemoList memos={[]} reloadMemos={reloadMemos}/>
     </div>
             
      </div>
     );
 };
-
+const Test = () => { 
+return (
+    <div>
+        This is a test.
+    </div>
+)
+}
 const init = ()=> {
     const root = createRoot(document.getElementById('yourMemos'));
-    root.render(<App />);
+     const sideRoot = createRoot(document.getElementById('insertMemos'));
+    e.preventDefault();
+    root.render(<Test />);
+        root.render(<Memos />);
 
 };
 

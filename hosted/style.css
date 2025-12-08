@@ -1,9 +1,20 @@
+@font-face {
+    font-family: Railway ;
+    src: url('./Raleway/Raleway-VariableFont_wght.ttf');
+    
+} 
+
 html, body {
+    font-family: Railway;
     height: 100%;
     width: 100%;
     margin: 0;
     padding: 0;
     overflow-x: hidden;
+}
+
+@media screen {
+    
 }
 
 #logo {
@@ -14,10 +25,21 @@ html, body {
     border-radius: 8px;
 }
 
+#content {
+
+ border-image: linear-gradient(to right, #932cdd 0%, #ff70f1 100%) 1;
+  border-width: 4px;
+  border-style: solid;
+  padding: 10%;
+  text-align: center;
+border-radius: 10px;
+  margin: 30%;
+ 
+}
 nav {
     width: 100%;
     height: 50px;
-    background-color: #faf4ff;
+    background-color: #f9e8ff;
     border: #070410;
     border-radius: 6%;
     border-bottom: 30px;
@@ -41,7 +63,7 @@ nav:nth-child(1) {
     text-decoration: none;
     padding: 5px;
     border-radius: 4px;
-    background-color: #55acee;
+    background-color: #623c6e;
     transition: background-color 0.4s ease;
 }
 
@@ -49,6 +71,7 @@ nav:nth-child(1) {
     transition: background-color 0.8s ease;
     background-color: #66bdff;
 }
+
 
 .domoForm {
     border: 2px solid #338acc;
@@ -93,62 +116,7 @@ nav:nth-child(1) {
     background-color: #338acc;
 }
 
-.mainForm {
-    height: 300px;
-    width: 350px;
-    margin: 0 auto;
-    padding-top: 350px;
-    font-size: 1.2em;
-}
 
-.mainForm h3 {
-    text-align: center;
-}
-
-.mainForm label {
-    display: inline-block;
-    width: 100px;
-    margin-right: 10px;
-    text-align: right;
-    font-size: 1.2em;
-}
-
-.formSubmit {
-    transition: background-color 0.4s ease;
-    display: block;
-    text-align: center;
-    margin: 0 auto;
-    margin-top: 14px;
-    font-size: 1.2em;
-    width: 100px;
-    background-color: #55acee;
-    border-radius: 2px;
-    border-color: #66acee;
-    padding: 3px 0px;
-    color: white;
-    text-decoration: none;
-}
-
-.formSubmit:link, .formSubmit:visited, .formSubmit:hover, .formSubmit:active {
-    color: white;
-}
-
-.formSubmit:hover {
-    transition: background-color 0.4s ease;
-    background-color: #338acc;
-}
-
-#user, #pass, #pass2 {
-    text-align: center;
-    font-size: 1.1em;
-    width: 180px;
-    border-radius: 6px;
-}
-
-#user:focus, #pass:focus, #pass2:focus {
-    outline: none;
-    box-shadow: 0px 0px 1px 1px #55acee;
-}
 
 .hidden {
     display: none;
@@ -265,4 +233,114 @@ h3.domoAge {
 
 .domo:last-child {
     margin-bottom:10px;
+}
+.mainForm {
+    height: 30%;
+    width: 30%;
+    margin: 0;
+    padding-top: 2%;
+    font-size: 1.2em;
+    text-align: center;
+}
+
+.mainForm h3 {
+    text-align: center;
+}
+
+.mainForm label {
+    display: inline-block;
+    width: 100px;
+    margin-right: 10px;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.formSubmit {
+    transition: background-color 0.4s ease;
+    display: block;
+    text-align: center;
+    margin: 0 auto;
+    margin-top: 14px;
+    font-size: 1.2em;
+    width: 100px;
+    background-color: #d647a4;
+    border-radius: 2px;
+    border-color: #f0a611;
+    padding: 3px 0px;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+.formSubmit:link, .formSubmit:visited, .formSubmit:hover, .formSubmit:active {
+    color: white;
+}
+
+.formSubmit:hover {
+    transition: background-color 0.4s ease;
+    background-color: #ffcd86;
+}
+
+#user, #pass, #pass2 {
+    text-align: center;
+    font-size: 1.1em;
+    width: 180px;
+    border-radius: 10px;
+}
+
+#user:focus, #pass:focus, #pass2:focus {
+    outline: none;
+    box-shadow: 0px 0px 1px 1px #155d94;
+}
+
+#content {
+
+ border-image: linear-gradient(to right, #932cdd 0%, #ff70f1 100%) 1;
+  border-width: 4px;
+  border-style: solid;
+  padding: 10%;
+  text-align: center;
+border-radius: 10px;
+  margin: 30%;
+  margin-top: 0%;
+ 
+}
+
+#welcomePage {
+    grid-template-areas: "banner banner banner"
+                       "ad1 content ad2";
+    text-align: center;
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: auto auto auto;
+    grid-column-start: 1;
+    grid-column-end: 2;
+
+    padding-bottom: 5%;
+    padding-top: 0%;
+}
+
+#banner{
+ grid-area: banner;
+  grid-row: 1;
+background-color: #7c6d86;
+}
+#brandMission{
+ grid-area: content;
+ grid-row: 2;
+}
+
+#brandMission{
+ grid-area: content;
+}
+#column1 {
+grid-area: ad1;
+background-color: #838383;
+}
+
+#column3 {
+ grid-area: ad2;
+ background-color: #838383;
+ padding-bottom: 150%;
+
 }

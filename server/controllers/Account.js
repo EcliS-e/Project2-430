@@ -3,6 +3,7 @@ const models = require('../models');
 const { Account } = models;
 
 const loginPage = (req, res) => res.render('login');
+const accountPage = (req, res) => res.render('account');
 
 const logout = (req, res) => {
   req.session.destroy();
@@ -79,10 +80,14 @@ const changePassword = async (req, res) => {
   } return res.status(500).json({ error: 'An error occured' });
 };
 
+const upgradePremium = (req, res)=> {
+    Account.premium == true;
+}
 module.exports = {
   loginPage,
   changePassword,
   login,
   logout,
   signup,
+  accountPage
 };

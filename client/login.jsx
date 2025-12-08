@@ -72,7 +72,7 @@ const handleChange = (e) => {
 const LoginWindow = (props) =>{
     return( 
         <div class="loginBox">
-        <h3> Let's get you logged in!</h3>
+      
         <form id="loginForm"
               name = "loginForm"
               onSubmit={handleLogin}
@@ -80,9 +80,10 @@ const LoginWindow = (props) =>{
               method='POST'
               className='mainForm'
         >
-            <label htmlFor="username">Username:</label>
+              <h3> Let's get you logged in!</h3>
+            <h3><label htmlFor="username">Username:</label></h3>
             <input id="user" type="text" name="username" placeholder="username"/>
-            <label htmlFor="pass">Password:</label>
+            <h3><label htmlFor="pass">Password:</label></h3>
             <input id="pass" type="password" name="pass" placeholder="password"/>
              <input className="formSubmit" type="submit" value="Sign in" />
         </form>
