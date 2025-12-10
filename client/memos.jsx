@@ -7,7 +7,7 @@ const {createRoot} = require('react-dom/client');
 
 
 /**
- * Posts the memo to 
+ * Posts the memo to the server
  *
  * @param {*} e 
  * @param {*} onMemoAdded 
@@ -29,23 +29,37 @@ const handleMemo = (e, onMemoAdded) => {
     return false;
 
 }
-
-const handleAlter = (e, onMemoAltered) => {
+/**
+ * sends the memo title the user is searching for into the
+ * server to retrieve a memo
+ * @param {*} e 
+ * @param {*} setCurrentMemo 
+ * @returns  false
+ */
+const handleSearch = (e, setCurrentMemo ) => {
     e.preventDefault();
     helper.hideError();
 
     const title = e.target.querySelector('#memoTitle').value;
-    const body = e.target.querySelector('#memoBody').value;
-   
-    if(!title || !body ){
-        helper.handleError('All fields are required');
-            return false;
-        
+    
+    if (!title){
+       
+        helper.handleError("title is needed!");
+        return false;
+
     }
-    helper.sendPost(e.target.action, {title,body}, onMemoAltered);
+
+    helper.sendPost(e.target.action, {title} , setCurrentMemo);
     return false;
- 
 }
+
+/**
+ * handles deletion. It sends the title of 
+ * the memo to be deleted into the server
+ * @param {*} e 
+ * @param {*} onMemoDeleted 
+ * @returns 
+ */
 const handleDeletion = (e, onMemoDeleted) => {
     e.preventDefault();
     helper.hideError();
@@ -105,7 +119,7 @@ const [premiumState, setPremium] = useState(props.premiumState);
             <input id="memoTitle" type="text" name="name" placeholder="Memo Title"/>
             <label htmlFor="body">Insert info:</label>
              <input id="memoBody" type="text" name="body" placeholder="bodytext"/>
-             <input className="makeMemosubmit" type="submit" value="makeMemo"/>
+             <input className="makeMemosubmit" type="submit" value="Publish"/>
         </form>
     
     
@@ -118,25 +132,32 @@ const [premiumState, setPremium] = useState(props.premiumState);
  * @param {*} props 
  * @returns the input form to alter a memo 
  */
-const MemoChangeForm = (props) => {
+const MemoSearchForm = (props) => {
     return(
-        <form id="alterForm"
-        onSubmit={(e) =>handleMemo(e, props.triggerReload)}
-        name='alterForm'
-        action="/alter"
+
+     
+        <form id="searchForm"
+        onSubmit={(e) =>handleSearch(e, props.setCurrentMemo)}
+        name='searchForm'
+        action="/searchMemo"
         method="POST"
-        className='alterForm'
-        >
+        className='searchForm'
+        >  <p> Insert the name of the memo you're searching for!</p>
             <label htmlFor="title">Title</label>
-            <input id="memotitle" type="text" name="name" placeholder="Memo Title"/>
-            <label htmlFor="body">Insert info:</label>
-             <input id="memoBody" type="text" name="body" placeholder="bodytext"/>
-             <input className="alterMemosubmit" type="submit" value="alterMemo"/>
+            <input id="memoTitle" type="text" name="name" placeholder="Memo Title"/>
+
+            <input className="searchMemosubmit" type="submit" value="searchMemo"/>
         </form>
     
   
     )
 }
+
+/**
+ * the form for deletion
+ * @param {*} props 
+ * @returns 
+ */
 const MemoDeleteForm = (props) => {
     return(
         <form id="memoForm"
@@ -155,8 +176,53 @@ const MemoDeleteForm = (props) => {
     )
 }
 
+//add data to prop
+const Memo = (props) =>{
 
+    return (
+         <div key={props.memo.id} className="memo">
+        <div className="memo">
+          <h3 className='memoTitle'>{props.memo.title}</h3>
+        <h3 className='memoBody'> {props.memo.body}</h3>
+        </div>
+        <p> you found a memo!</p>
+       </div>
+        
+    );
+};
 
+//show memos + search form
+const SearchBar = () => {
+
+    const[currentMemo, setCurrentMemo] = useState({});
+
+    if(Object.keys(currentMemo).length === 0) {
+        return (
+            <div>
+                <div id="loadDomo">
+                    <MemoSearchForm setCurrentMemo={setCurrentMemo}/>
+                </div>
+        
+                <div id="memos">
+                    <div>no memos yet, try searching for memos</div>
+                </div>
+            </div>
+        );
+    } else {        
+        return (
+            <div>
+                <div id="loadMemo">
+                    <MemoSearchForm setCurrentMemo={setCurrentMemo}/>
+                </div>
+        
+                <div id="memos">
+                    <Memo memo={currentMemo}/>
+                </div>
+            </div>
+        );
+    }
+
+}
 
 const MemoList = (props) => {
 
@@ -247,15 +313,14 @@ const Memos = () => {
 
 const init = ()=> {
     const root = createRoot(document.getElementById('yourMemos'));
-     const sideRoot = createRoot(document.getElementById('insertMemos'));
    const deleteButton = document.getElementById('deleteMemo');
-   const alterButton = document.getElementById('alterMemo');
+   const searchButton = document.getElementById('searchMemo');
   
 
 
-   alterButton.addEventListener('click', (e) => {
+   searchButton.addEventListener('click', (e) => {
         e.preventDefault();
-        root.render(<MemoChangeForm/>);
+        root.render(<SearchBar/>);
         return false;
 
    }); 

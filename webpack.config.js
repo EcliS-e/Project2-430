@@ -5,6 +5,7 @@ module.exports = {
         memos: './client/memos.jsx',
         login: './client/login.jsx',
         account: './client/account.jsx',
+        welcome: './client/welcome.jsx',
     },
     module:{
         rules:[

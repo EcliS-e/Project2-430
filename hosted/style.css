@@ -23,14 +23,15 @@ html, body {
     border-radius: 8px;
 }
 
-#content {
+.loginBox {
 
  border-image: linear-gradient(to right, #932cdd 0%, #ff70f1 100%) 1;
+
   border-width: 4px;
   border-style: solid;
   padding: 10%;
   text-align: center;
-border-radius: 10px;
+  border-radius: 10px;
   margin: 30%;
  
 }
@@ -80,15 +81,17 @@ border: 10% solid black;
  margin-right: 5%;
   margin-left: 5%;
 }
+
+
 .MemoForm {
    
     background-color: #e3c1ef;
     
-   z-index: 1;
+     z-index: 1;
 }
 
 .MemoForm label {
-    display: inline-block;
+   
     width: 100%;
     margin-left: 10px;
     font-size: 1.2em;
@@ -96,14 +99,9 @@ border: 10% solid black;
     color: white;
 } 
 
-.MemoForm input[type=text] {
-    float:left;
-}
 
 .makeMemoSubmit {
-    transition: background-color 0.4s ease;
     display: inline;
-    
     background-color: #0b2233;
     border-radius: 10px;
     color: white;
@@ -133,7 +131,7 @@ grid-column: auto;
     margin: 0;
     padding-top: 2%;
     font-size: 1.2em;
-    text-align: center;
+    text-align: left;
 }
 
 .mainForm h3 {
@@ -183,9 +181,9 @@ grid-column: auto;
 
 #user:focus, #pass:focus, #pass2:focus {
     outline: none;
-    box-shadow: 0px 0px 1px 1px #155d94;
+    box-shadow: 0px 0px 1px 1px #550c5a;
 }
-
+/*
 #content {
 
  border-image: linear-gradient(to right, #932cdd 0%, #ff70f1 100%) 1;
@@ -197,7 +195,9 @@ border-radius: 10px;
   margin: 30%;
   margin-top: 0%;
  
-}
+}*/
+
+
 
 #welcomePage {
     grid-template-areas: "banner banner banner"

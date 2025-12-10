@@ -11,6 +11,7 @@ const router = (app) => {
 
   // change your password
   app.post('/changePassword', mid.requiresSecure, mid.requiresLogin, controllers.Account.changePassword);
+  
 
   app.get('/logout', mid.requiresLogin, controllers.Account.logout);
 
@@ -21,7 +22,8 @@ const router = (app) => {
   app.post('/memo', mid.requiresSecure, mid.requiresLogin, controllers.Memo.makeMemo);
   // delete a memo of your choosing
   app.post('/deleteMemo', mid.requiresLogin, controllers.Memo.deleteMemo);
-
+  //find a memo by name
+app.post('/searchMemo', mid.requiresSecure, mid.requiresLogin, controllers.Memo.searchMemo);
   app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Welcome.welcomePage);
   app.get('/welcome', mid.requiresSecure, mid.requiresLogout, controllers.Welcome.welcomePage);
 

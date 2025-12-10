@@ -13,22 +13,42 @@ const getMemo = async (req, res) => {
     console.log(err);
     return res.status(500).json({ error: 'Error retrieving memos!' });
   }
-};
+}; 
 
 const deleteMemo = async (req, res) => {
-  if (!req.body.title) {
-    return res.status(400).json({ error: 'Name is required to perform a search' });
+  
+    if (!req.body.title) {
+    return res.status(400).json({ error: 'Name is reuired to perform a search' });
   }
-
+  
   const query = { owner: req.session.account._id };
   try {
-    const deleted = await Memo.find(query).deleteOne({ title: `${req.body.title}` }).exec;
-    console.log(deleted);
-    return res.status(200, { message: 'deleted sucessfully' });
+  const deleted = await  Memo.find(query).deleteOne({title: req.body.title}).exec;
+console.log(deleted);
+ return res.status(200, { message: "deleted sucessfully"});
+  
   } catch (err) {
     console.log(err);
     return res.status(500).json({ error: 'Something went wrong' });
   }
+
+};
+
+const searchMemo = async (req, res) => {
+  if (!req.body.title) {
+    return res.status(400).json({ error: 'Title is required to perform a search' });
+  }
+
+  let doc;
+  try {
+    doc = await Memo.findOne({ title: req.body.title }).exec();
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: 'Something went wrong' });
+  }
+
+
+  return res.json({ title: doc.title, body: doc.body });
 };
 const makeMemo = async (req, res) => {
   if (!req.body.title || !req.body.body) {
@@ -63,4 +83,5 @@ module.exports = {
   makeMemo,
   getMemo,
   deleteMemo,
+  searchMemo
 };
