@@ -8,17 +8,25 @@ const router = (app) => {
   app.post('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.login);
 
   app.post('/signup', mid.requiresSecure, mid.requiresLogout, controllers.Account.signup);
+
+  // change your password
   app.post('/changePassword', mid.requiresSecure, mid.requiresLogin, controllers.Account.changePassword);
 
   app.get('/logout', mid.requiresLogin, controllers.Account.logout);
 
-  app.get('/memo', mid.requiresLogin, controllers.Memo.memoPage);
-  app.post('/memo', mid.requiresLogin, controllers.Memo.makeMemo);
+  // acess the page of memos
+  app.get('/memo', mid.requiresSecure, mid.requiresLogin, controllers.Memo.memoPage);
+
+  // make a memo
+  app.post('/memo', mid.requiresSecure, mid.requiresLogin, controllers.Memo.makeMemo);
+  // delete a memo of your choosing
+  app.post('/deleteMemo', mid.requiresLogin, controllers.Memo.deleteMemo);
 
   app.get('/', mid.requiresSecure, mid.requiresLogout, controllers.Welcome.welcomePage);
   app.get('/welcome', mid.requiresSecure, mid.requiresLogout, controllers.Welcome.welcomePage);
 
-  app.get('/Account', mid.requiresSecure, mid.requiresLogout, controllers.Account.accountPage);
+  app.get('/account', mid.requiresSecure, mid.requiresLogin, controllers.Account.accountPage);
+  app.get('/getAccountDetails', mid.requiresLogout, controllers.Account.getAccountDetails);
 };
 
 module.exports = router;

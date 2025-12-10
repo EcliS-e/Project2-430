@@ -1,6 +1,6 @@
 const requiresLogin = (req, res, next) => {
   if (!req.session.account) {
-    return res.redirect('/signup');
+    return res.redirect('/welcome');
   }
   return next();
 };

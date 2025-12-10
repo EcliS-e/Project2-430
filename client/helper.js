@@ -1,6 +1,7 @@
 const handleError = (message) => {
   document.getElementById('errorMessage').textContent = message;
-  document.getElementById('domoMessage').classList.remove('hidden');
+  console.log(message);
+  document.getElementById('memoMessage').classList.remove('hidden');
 };
 
 const sendPost = async (url, data, handler) => {

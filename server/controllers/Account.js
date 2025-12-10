@@ -54,6 +54,7 @@ const signup = async (req, res) => {
   } return res.status(500).json({ error: 'An error occured' });
 };
 
+
 const changePassword = async (req, res) => {
   const pass = `${req.body.pass}`;
   const pass2 = `${req.body.pass2}`;
@@ -67,27 +68,48 @@ const changePassword = async (req, res) => {
   }
 
   try {
-    Account.password = await Account.generateHash(pass);
 
-    await Account.save();
 
-    return res.json({ message: 'your password has been saved' });
+    const hash = await Account.generateHash(pass);
+    const query = req.session.account;
+    console.log(query.password);
+    const docs = Account.find(query).findOneAndUpdate({}, { $set: { password: hash } });
+
+    console.log(docs);
+    console.log('sucess');
+
+    console.log(docs.password);
+    return res.json({ redirect: '/logout' });
   } catch (err) {
     console.log(err);
     if (err.code === 11000) {
       return res.status(400).json({ error: 'password already in use!' });
     }
-  } return res.status(500).json({ error: 'An error occured' });
+  }
+
+  return res.status(500).json({ error: 'something went wrong' });
+  // return res.statu(message: "password changed");
 };
 
-const upgradePremium = (req, res)=> {
-    Account.premium == true;
-}
+// get account details to send to account. JSX
+const getAccountDetails = async (req, res) => {
+  try {
+    const query = { owner: req.session.account._id };
+    const docs = await Account.find(query).select('username createdDate premium').lean().exec();
+    console.log(docs);
+    return res.json({ accountInfo: docs });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: 'Error retrieving info!' });
+  }
+};
+
 module.exports = {
   loginPage,
   changePassword,
   login,
   logout,
   signup,
-  accountPage
+  accountPage,
+  getAccountDetails,
 };

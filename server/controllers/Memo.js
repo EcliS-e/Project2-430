@@ -11,13 +11,28 @@ const getMemo = async (req, res) => {
     return res.json({ memos: docs });
   } catch (err) {
     console.log(err);
-    return res.status(500).json({ error: 'Error retrieving domos!' });
+    return res.status(500).json({ error: 'Error retrieving memos!' });
   }
 };
 
+const deleteMemo = async (req, res) => {
+  if (!req.body.title) {
+    return res.status(400).json({ error: 'Name is required to perform a search' });
+  }
+
+  const query = { owner: req.session.account._id };
+  try {
+    const deleted = await Memo.find(query).deleteOne({ title: `${req.body.title}` }).exec;
+    console.log(deleted);
+    return res.status(200, { message: 'deleted sucessfully' });
+  } catch (err) {
+    console.log(err);
+    return res.status(500).json({ error: 'Something went wrong' });
+  }
+};
 const makeMemo = async (req, res) => {
   if (!req.body.title || !req.body.body) {
-    return res.status(400).json({ error: 'Both name age  and occupation are required!' });
+    return res.status(400).json({ error: 'Both title and body are required!' });
   }
 
   const memoData = {
@@ -35,8 +50,10 @@ const makeMemo = async (req, res) => {
   } catch (err) {
     console.log(err);
     if (err.code === 11000) {
+      console.log('Memo exists!');
       return res.status(400).json({ error: 'Memo already exists!' });
     }
+    console.log('an error occured making the memo!');
     return res.status(500).json({ error: 'an error occured making the memo!' });
   }
 };
@@ -45,4 +62,5 @@ module.exports = {
   memoPage,
   makeMemo,
   getMemo,
+  deleteMemo,
 };

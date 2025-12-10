@@ -38,8 +38,8 @@ const AccountSchema = new mongoose.Schema({
     default: Date.now,
   },
   premium: {
-   type: Boolean,
-   default: false,
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -47,7 +47,7 @@ const AccountSchema = new mongoose.Schema({
 AccountSchema.statics.toAPI = (doc) => ({
   username: doc.username,
   _id: doc._id,
-  premium: doc.premium
+  premium: doc.premium,
 });
 
 // Helper function to hash a password
